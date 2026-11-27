@@ -1,0 +1,9 @@
+package outercode.com.libraryapi.repositories;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import outercode.com.libraryapi.models.Author;
+
+import java.util.UUID;
+
+public interface AuthorRepository extends JpaRepository<UUID, Author> {
+}
