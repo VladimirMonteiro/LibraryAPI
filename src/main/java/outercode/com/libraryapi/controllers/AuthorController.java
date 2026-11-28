@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import outercode.com.libraryapi.dto.author.AuthorResponseDTO;
 import outercode.com.libraryapi.dto.author.CreateAuthorRequestDTO;
+import outercode.com.libraryapi.dto.author.UpdateAuthorRequestDTO;
 import outercode.com.libraryapi.services.AuthorService;
 
 import java.util.List;
@@ -56,5 +57,10 @@ public class AuthorController {
                                                           @RequestParam(value = "nationality",
                                                                   required = false) String nationality) {
         return ResponseEntity.status(HttpStatus.OK).body(service.search(name, nationality));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<AuthorResponseDTO> update(@PathVariable UUID id, @RequestBody UpdateAuthorRequestDTO dto) {
+        return ResponseEntity.status(HttpStatus.OK).body(service.update(id, dto));
     }
 }

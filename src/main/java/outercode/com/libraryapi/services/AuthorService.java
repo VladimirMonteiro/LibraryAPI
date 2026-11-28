@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import outercode.com.libraryapi.dto.author.AuthorResponseDTO;
 import outercode.com.libraryapi.dto.author.CreateAuthorRequestDTO;
+import outercode.com.libraryapi.dto.author.UpdateAuthorRequestDTO;
 import outercode.com.libraryapi.models.Author;
 import outercode.com.libraryapi.repositories.AuthorRepository;
 
@@ -89,5 +90,27 @@ public class AuthorService {
                         a.getDateBirth(),
                         a.getNationality()
                 )).toList();
+    }
+
+    public AuthorResponseDTO update(UUID id, UpdateAuthorRequestDTO dto) {
+        if (id == null) {
+            throw new IllegalArgumentException("");
+        }
+
+        var author = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Author not exits"));
+
+        author.setName(dto.name());
+        author.setDateBirth(dto.dateBirth());
+        author.setNationality(dto.nationality());
+
+        repository.save(author);
+
+        return new AuthorResponseDTO(
+                author.getId(),
+                author.getName(),
+                author.getDateBirth(),
+                author.getNationality()
+        );
     }
 }
