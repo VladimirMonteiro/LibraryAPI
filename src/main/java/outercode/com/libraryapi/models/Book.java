@@ -31,7 +31,6 @@ public class Book {
     @Enumerated(EnumType.STRING)
     private GenreType genre;
 
-    @Column(precision = 18, scale = 2)
     private Double price;
 
     @ManyToOne
