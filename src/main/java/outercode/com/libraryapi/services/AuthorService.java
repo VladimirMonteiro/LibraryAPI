@@ -1,27 +1,32 @@
 package outercode.com.libraryapi.services;
 
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import outercode.com.libraryapi.dto.author.AuthorResponseDTO;
 import outercode.com.libraryapi.dto.author.CreateAuthorRequestDTO;
 import outercode.com.libraryapi.dto.author.UpdateAuthorRequestDTO;
 import outercode.com.libraryapi.models.Author;
 import outercode.com.libraryapi.repositories.AuthorRepository;
+import outercode.com.libraryapi.services.validations.AuthorValidator;
 
 import java.util.List;
 import java.util.UUID;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class AuthorService {
 
-    private AuthorRepository repository;
+    private final AuthorRepository repository;
+    private final AuthorValidator validator;
 
     public AuthorResponseDTO save(CreateAuthorRequestDTO dto) {
         var newAuthor = new Author();
         newAuthor.setName(dto.name());
         newAuthor.setDateBirth(dto.dateBirth());
         newAuthor.setNationality(dto.nationality());
+
+        validator.validate(newAuthor);
 
         repository.save(newAuthor);
 

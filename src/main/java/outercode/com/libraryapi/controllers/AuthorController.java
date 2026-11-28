@@ -8,6 +8,8 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import outercode.com.libraryapi.dto.author.AuthorResponseDTO;
 import outercode.com.libraryapi.dto.author.CreateAuthorRequestDTO;
 import outercode.com.libraryapi.dto.author.UpdateAuthorRequestDTO;
+import outercode.com.libraryapi.dto.messages.ErrorResponse;
+import outercode.com.libraryapi.exceptions.DuplicateRegisterException;
 import outercode.com.libraryapi.services.AuthorService;
 
 import java.util.List;
@@ -18,11 +20,11 @@ import java.util.UUID;
 @RequestMapping("/authors")
 public class AuthorController {
 
-    private AuthorService service;
+    private final AuthorService service;
 
     @PostMapping
-    public ResponseEntity<AuthorResponseDTO> saveAuthor(@RequestBody CreateAuthorRequestDTO dto) {
-
+    public ResponseEntity<Object> saveAuthor(@RequestBody CreateAuthorRequestDTO dto) {
+        try {
         var newAuthor = service.save(dto);
 
         ServletUriComponentsBuilder.fromCurrentRequest()
@@ -30,6 +32,11 @@ public class AuthorController {
                 .buildAndExpand(newAuthor.id())
                 .toUri();
         return ResponseEntity.status(HttpStatus.CREATED).body(newAuthor);
+        } catch (DuplicateRegisterException e) {
+            var errorDTO = ErrorResponse.conflictResponse(e.getMessage());
+            return ResponseEntity.status(errorDTO.status()).body(errorDTO);
+
+        }
     }
 
     @GetMapping("/{id}")
