@@ -5,5 +5,5 @@ import outercode.com.libraryapi.models.Book;
 
 import java.util.UUID;
 
-public interface BookRepository extends JpaRepository<UUID, Book> {
+public interface BookRepository extends JpaRepository<Book, UUID> {
 }

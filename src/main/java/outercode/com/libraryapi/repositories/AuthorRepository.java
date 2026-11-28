@@ -5,5 +5,5 @@ import outercode.com.libraryapi.models.Author;
 
 import java.util.UUID;
 
-public interface AuthorRepository extends JpaRepository<UUID, Author> {
+public interface AuthorRepository extends JpaRepository<Author, UUID> {
 }
