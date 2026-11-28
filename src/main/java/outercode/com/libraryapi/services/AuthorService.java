@@ -7,6 +7,8 @@ import outercode.com.libraryapi.dto.author.CreateAuthorRequestDTO;
 import outercode.com.libraryapi.models.Author;
 import outercode.com.libraryapi.repositories.AuthorRepository;
 
+import java.util.UUID;
+
 @Service
 @AllArgsConstructor
 public class AuthorService {
@@ -26,5 +28,17 @@ public class AuthorService {
                 newAuthor.getName(),
                 newAuthor.getDateBirth(),
                 newAuthor.getNationality());
+    }
+
+    public AuthorResponseDTO findById(UUID id) {
+        var author = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Author not exists."));
+
+        return new AuthorResponseDTO(
+                author.getId(),
+                author.getName(),
+                author.getDateBirth(),
+                author.getNationality()
+        );
     }
 }
