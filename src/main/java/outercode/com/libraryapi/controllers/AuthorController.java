@@ -9,6 +9,7 @@ import outercode.com.libraryapi.dto.author.AuthorResponseDTO;
 import outercode.com.libraryapi.dto.author.CreateAuthorRequestDTO;
 import outercode.com.libraryapi.services.AuthorService;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -48,5 +49,12 @@ public class AuthorController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping
+    public ResponseEntity<List<AuthorResponseDTO>> search(@RequestParam(value = "name", required = false) String name,
+                                                          @RequestParam(value = "nationality",
+                                                                  required = false) String nationality) {
+        return ResponseEntity.status(HttpStatus.OK).body(service.search(name, nationality));
     }
 }

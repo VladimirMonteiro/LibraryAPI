@@ -7,6 +7,7 @@ import outercode.com.libraryapi.dto.author.CreateAuthorRequestDTO;
 import outercode.com.libraryapi.models.Author;
 import outercode.com.libraryapi.repositories.AuthorRepository;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -46,5 +47,47 @@ public class AuthorService {
         var author = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Author not exists."));
         repository.deleteById(author.getId());
+    }
+
+    public List<AuthorResponseDTO> search(String name, String nationality) {
+        if (name != null && nationality != null) {
+            return repository.findByNameAndNationality(name, nationality)
+                    .stream()
+                    .map(a -> new AuthorResponseDTO(
+                            a.getId(),
+                            a.getName(),
+                            a.getDateBirth(),
+                            a.getNationality()
+                    )).toList();
+        }
+        if (name != null) {
+            return repository.findByName(name)
+                    .stream()
+                    .map(a -> new AuthorResponseDTO(
+                            a.getId(),
+                            a.getName(),
+                            a.getDateBirth(),
+                            a.getNationality()
+                    )).toList();
+        }
+
+        if (nationality != null) {
+            return repository.findByNationality(nationality)
+                    .stream()
+                    .map(a -> new AuthorResponseDTO(
+                            a.getId(),
+                            a.getName(),
+                            a.getDateBirth(),
+                            a.getNationality()
+                    )).toList();
+        }
+        return repository.findAll()
+                .stream()
+                .map(a -> new AuthorResponseDTO(
+                        a.getId(),
+                        a.getName(),
+                        a.getDateBirth(),
+                        a.getNationality()
+                )).toList();
     }
 }
