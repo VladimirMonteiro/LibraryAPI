@@ -2,8 +2,12 @@ package outercode.com.libraryapi.models;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -14,6 +18,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 @Entity
+@EntityListeners(AuditingEntityListener.class)
 public class Author {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -30,4 +35,12 @@ public class Author {
 
     @OneToMany(mappedBy = "author")
     private List<Book> books = new ArrayList<>();
+
+    @CreatedDate
+    private LocalDateTime registerDate;
+
+    @LastModifiedDate
+    private LocalDateTime updateDate;
+
+    private UUID userId;
 }
