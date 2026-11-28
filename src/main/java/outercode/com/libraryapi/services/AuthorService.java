@@ -41,4 +41,10 @@ public class AuthorService {
                 author.getNationality()
         );
     }
+
+    public void delete(UUID id) {
+        var author = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Author not exists."));
+        repository.deleteById(author.getId());
+    }
 }
