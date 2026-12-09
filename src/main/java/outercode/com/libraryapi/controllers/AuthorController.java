@@ -1,5 +1,6 @@
 package outercode.com.libraryapi.controllers;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +24,7 @@ public class AuthorController {
     private final AuthorService service;
 
     @PostMapping
-    public ResponseEntity<Object> saveAuthor(@RequestBody CreateAuthorRequestDTO dto) {
+    public ResponseEntity<Object> saveAuthor(@RequestBody @Valid CreateAuthorRequestDTO dto) {
         try {
         var newAuthor = service.save(dto);
 
